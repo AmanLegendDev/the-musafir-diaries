@@ -5,8 +5,8 @@ export const CONTACT_CONFIG = {
   },
 
   email: {
-    display: "hello@themusafirdiaries.com",
-    href: "mailto:hello@themusafirdiaries.com",
+    display: "themusafirdiariescontact@gmail.com",
+    href: "mailto:themusafirdiariescontact@gmail.com",
   },
 
   whatsapp: {
@@ -23,6 +23,6 @@ export const CONTACT_CONFIG = {
     name: "The Musafir Diaries",
     url:
       process.env.NEXT_PUBLIC_SITE_URL ||
-      "https://the-musafir-diaries.vercel.app",
+      "https://www.themusafirdiaries.com/",
   },
 } as const;

@@ -29,8 +29,8 @@ const CONTACT_METHODS = [
     label: "Email",
     title: "Write to us",
     description: "Prefer email? Share the details at your own pace.",
-    value: "hello@themusafirdiaries.com",
-    href: "mailto:hello@themusafirdiaries.com",
+    value: "themusafirdiariescontact@gmail.com",
+    href: "mailto:themusafirdiariescontact@gmail.com",
     accent: "teal" as const,
   },
   {

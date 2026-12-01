@@ -4,7 +4,7 @@ import {
 } from "lucide-react";
 
 const SUPPORT = {
-  email: "hello@themusafirdiaries.com",
+  email: "hthemusafirdiariescontact@gmail.com",
   whatsapp: "https://wa.me/918262946566",
 };
 

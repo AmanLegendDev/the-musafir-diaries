@@ -16,7 +16,7 @@ export const siteConfig = {
 
   // Contact
   contact: {
-    email: "hello@altitudeescapes.com",
+    email: "themusafirdiariescontact@gmail.com",
     phone: "+91 9876543210",
     whatsapp: "+919876543210",
   },

@@ -3,7 +3,7 @@ export const BOOKING_CONFIG = {
 
   support: {
     phone: "8262946566",
-    email: "hello@themusafirdiaries.com",
+    email: "themusafirdiariescontact@gmail.com",
     whatsapp: "https://wa.me/918262946566",
   },
 

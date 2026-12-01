@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import connectDB from "@/lib/db";
 import Booking from "@/models/booking.model";
 import Package from "@/models/package.model";
+import { sendAdminNotification } from "@/lib/email/send-admin-notification";
 
 /* -------------------------------------------------------------------------- */
 /* HELPERS                                                                    */
@@ -751,6 +752,120 @@ export async function POST(req: Request) {
 
         bookingStatus: "pending",
       });
+
+
+          /* ---------------------------------------------------------------------- */
+    /* ADMIN EMAIL NOTIFICATION                                               */
+    /* ---------------------------------------------------------------------- */
+
+    try {
+      await sendAdminNotification({
+        subject: `New Booking — ${booking.bookingNumber}`,
+        heading: "New Booking Request",
+        reference: booking.bookingNumber,
+
+        fields: [
+          {
+            label: "Booking Number",
+            value: booking.bookingNumber,
+          },
+          {
+            label: "Customer Name",
+            value: booking.customerName,
+          },
+          {
+            label: "Phone Number",
+            value: booking.phone,
+          },
+          {
+            label: "Email Address",
+            value: booking.email,
+          },
+          {
+            label: "Package Name",
+            value: booking.packageSnapshot.name,
+          },
+          {
+            label: "Package Duration",
+            value: booking.packageSnapshot.duration,
+          },
+          {
+            label: "Travel Date",
+            value: booking.travelDate.toLocaleDateString(
+              "en-IN",
+              { dateStyle: "long", timeZone: "Asia/Kolkata" },
+            ),
+          },
+          {
+            label: "Adults",
+            value: booking.adults,
+          },
+          {
+            label: "Children",
+            value: booking.children,
+          },
+          {
+            label: "Children Ages",
+            value:
+              booking.childrenAges.length > 0
+                ? booking.childrenAges.join(", ")
+                : "No children",
+          },
+          {
+            label: "Pickup Location",
+            value: booking.pickupLocation,
+          },
+          {
+            label: "Special Request",
+            value: booking.specialRequest || "None",
+          },
+          {
+            label: "Original Package Price",
+            value: `₹${booking.packageSnapshot.originalPrice.toLocaleString("en-IN")}`,
+          },
+          {
+            label: "Discounted Price Per Adult",
+            value: `₹${booking.packageSnapshot.discountedPrice.toLocaleString("en-IN")}`,
+          },
+          {
+            label: "Adult Total",
+            value: `₹${booking.pricing.adultTotal.toLocaleString("en-IN")}`,
+          },
+          {
+            label: "Child Total",
+            value: `₹${booking.pricing.childTotal.toLocaleString("en-IN")}`,
+          },
+          {
+            label: "Subtotal",
+            value: `₹${booking.pricing.subtotal.toLocaleString("en-IN")}`,
+          },
+          {
+            label: "Total Amount",
+            value: `₹${booking.pricing.total.toLocaleString("en-IN")}`,
+          },
+          {
+            label: "Booking Status",
+            value: booking.bookingStatus,
+          },
+          {
+            label: "Payment Status",
+            value: booking.paymentStatus,
+          },
+          {
+            label: "Submitted At",
+            value: booking.createdAt.toLocaleString(
+              "en-IN",
+              { timeZone: "Asia/Kolkata" },
+            ),
+          },
+        ],
+      });
+    } catch (emailError) {
+      console.error(
+        "BOOKING_NOTIFICATION_FAILED:",
+        emailError,
+      );
+    }
 
     /* ---------------------------------------------------------------------- */
     /* Response                                                               */

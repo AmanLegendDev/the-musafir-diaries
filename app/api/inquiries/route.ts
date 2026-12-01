@@ -9,6 +9,7 @@ import Destination from "@/models/destination.model";
 import { inquirySchema } from "@/lib/validations/inquiry";
 import { normalizeInquiryData } from "@/lib/inquiry/normalize-inquiry-data";
 import { generateInquiryNumber } from "@/lib/inquiry/generate-inquiry-number";
+import { sendAdminNotification } from "@/lib/email/send-admin-notification";
 
 import {
   isValidInquiryStatus,
@@ -381,6 +382,87 @@ export async function POST(
       status: "pending",
       adminNotes: "",
     });
+
+
+        /* ---------------------------------------------------------------------- */
+    /* ADMIN EMAIL NOTIFICATION                                               */
+    /* ---------------------------------------------------------------------- */
+
+    try {
+      const destination = await Destination.findById(
+        data.destination,
+      )
+        .select("name")
+        .lean();
+
+      await sendAdminNotification({
+        subject: `New Travel Inquiry — ${inquiry.inquiryNumber}`,
+        heading: "New Travel Inquiry",
+        reference: inquiry.inquiryNumber,
+
+        fields: [
+          {
+            label: "Inquiry Number",
+            value: inquiry.inquiryNumber,
+          },
+          {
+            label: "Customer Name",
+            value: inquiry.fullName,
+          },
+          {
+            label: "Phone Number",
+            value: inquiry.phone,
+          },
+          {
+            label: "Email Address",
+            value: inquiry.email,
+          },
+          {
+            label: "Destination",
+            value: destination?.name ?? "Not available",
+          },
+          {
+            label: "Travel Date",
+            value: inquiry.travelDate.toLocaleDateString(
+              "en-IN",
+              { dateStyle: "long", timeZone: "Asia/Kolkata" },
+            ),
+          },
+          {
+            label: "Number of Travellers",
+            value: inquiry.travelers,
+          },
+          {
+            label: "Budget",
+            value: inquiry.budget || "Not provided",
+          },
+          {
+            label: "Pickup Location",
+            value: inquiry.pickupLocation || "Not provided",
+          },
+          {
+            label: "Customer Message",
+            value: inquiry.message,
+          },
+          {
+            label: "Inquiry Status",
+            value: inquiry.status,
+          },
+          {
+            label: "Submitted At",
+            value: inquiry.createdAt.toLocaleString(
+              "en-IN",
+              { timeZone: "Asia/Kolkata" },
+            ),
+          },
+        ],
+      });
+    } catch (emailError) {
+      console.error(
+        "INQUIRY_NOTIFICATION_FAILED:",
+        emailError,
+      );
+    }
 
     return NextResponse.json(
       {

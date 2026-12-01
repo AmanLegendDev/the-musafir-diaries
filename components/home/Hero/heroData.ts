@@ -84,7 +84,7 @@ export const HERO_DESTINATIONS: HeroDestination[] = [
     name: "Spiti",
     subtitle: "Untouched Beauty",
     image: "/images/hero/spiti.webp",
-    href: "/hero/spiti",
+    href: "/destinations/spiti",
   },
 ];
 

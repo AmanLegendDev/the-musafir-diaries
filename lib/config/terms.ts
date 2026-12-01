@@ -3,9 +3,9 @@ export const TERMS_CONFIG = {
 
   website:
     process.env.NEXT_PUBLIC_SITE_URL ||
-    "https://the-musafir-diaries.vercel.app",
+    "https://www.themusafirdiaries.com/",
 
-  email: "hello@themusafirdiaries.com",
+  email: "themusafirdiariescontact@gmail.com",
 
   effectiveDate: "September 2026",
 

@@ -33,7 +33,7 @@ export default function FooterContact() {
 
         {/* Email */}
         <Link
-          href="mailto:hello@themusafirdiaries.com"
+          href="mailto:themusafirdiariescontact@gmail.com"
           className="group flex gap-3"
         >
           <Mail
@@ -47,7 +47,7 @@ export default function FooterContact() {
             </p>
 
             <p className="mt-1 text-xs text-white/60 transition-colors duration-200 group-hover:text-[#1597C7]">
-              hello@themusafirdiaries.com
+              themusafirdiariescontact@gmail.com
             </p>
           </div>
         </Link>
