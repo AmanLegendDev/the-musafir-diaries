@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+
+import { Suspense, useEffect, useMemo, useState } from "react";
 
 import FAQSearch from "./FAQSearch";
 import FAQCategoryFilters from "./FAQCategoryFilters";
@@ -16,32 +18,30 @@ type Props = {
   categories: string[];
 };
 
-export default function FAQListing({
+export default function FAQListing(props: Props) {
+  return (
+    <Suspense fallback={<ListingContent {...props} />}>
+      <FilteredListing {...props} />
+    </Suspense>
+  );
+}
+
+function FilteredListing(props: Props) {
+  const params = useSearchParams();
+  return <ListingContent {...props} query={params.toString()} />;
+}
+
+function ListingContent({
+  query,
   faqs,
   categories,
-}: Props) {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
+}: Props & { query?: string }) {
+  const params = new URLSearchParams(query ?? "");
+  const [search, setSearch] = useState(params.get("search") ?? "");
+  const [category, setCategory] = useState(params.get("category") ?? "");
 
-  /*
-   * Read initial filters from URL.
-   */
   useEffect(() => {
-    const params = new URLSearchParams(
-      window.location.search
-    );
-
-    const initialSearch = params.get("search") ?? "";
-    const initialCategory = params.get("category") ?? "";
-
-    setSearch(initialSearch);
-    setCategory(initialCategory);
-  }, []);
-
-  /*
-   * Keep URL synchronized with current filters.
-   */
-  useEffect(() => {
+    if (query === undefined) return;
     const params = new URLSearchParams(
       window.location.search
     );
@@ -60,14 +60,14 @@ export default function FAQListing({
       params.delete("category");
     }
 
-    const query = params.toString();
+    const queryString = params.toString();
 
-    const nextUrl = query
-      ? `${window.location.pathname}?${query}`
+    const nextUrl = queryString
+      ? `${window.location.pathname}?${queryString}`
       : window.location.pathname;
 
     window.history.replaceState({}, "", nextUrl);
-  }, [search, category]);
+  }, [query, search, category]);
 
   /*
    * Client-side filtering.

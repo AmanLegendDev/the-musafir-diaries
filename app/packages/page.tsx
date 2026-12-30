@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import PackageHero from "@/components/packages/listing/PackageHero";
@@ -9,6 +10,8 @@ import { getAllPackages } from "@/lib/queries/package.queries";
 /* =========================================================
    SITE CONFIG
 ========================================================= */
+
+export const revalidate = 3600;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -24,7 +27,7 @@ const PACKAGES_URL = `${SITE_URL.replace(
 const PACKAGES_IMAGE = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/images/home/hero/himalayan-hero.webp`;
+)}/images/hero/himalayan-hero.webp`;
 
 const SITE_LOGO = `${SITE_URL.replace(
   /\/$/,
@@ -38,7 +41,7 @@ const SITE_LOGO = `${SITE_URL.replace(
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
-  title: "Himalayan Travel Packages Custom Trips",
+  title: "Himalayan Travel Packages & Custom Trips",
 
   description:
     "Explore thoughtfully crafted Himalayan travel packages with beautiful stays, meaningful experiences and journeys designed around your pace.",
@@ -401,10 +404,7 @@ export default async function PackagesPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

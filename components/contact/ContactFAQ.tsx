@@ -59,7 +59,7 @@ export default function ContactFAQ({ faqs = [] }: Props) {
             </p>
 
             <Link
-              href="/faqs"
+              href="/faq"
               className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#087E8B]"
             >
               Read all FAQs
@@ -82,7 +82,7 @@ export default function ContactFAQ({ faqs = [] }: Props) {
                 className="group min-w-0 w-full border-b border-[#071A33]/10"
               >
                 <Link
-                  href={`/faqs?search=${encodeURIComponent(faq.question)}`}
+                  href={`/faq?search=${encodeURIComponent(faq.question)}`}
                   className="flex min-w-0 w-full items-start gap-3 py-6 sm:gap-5 sm:py-7"
                 >
                   {/* Number */}

@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import FAQHero from "@/components/faqs/FAQHero";
@@ -16,6 +17,8 @@ import {
    SITE CONFIG
 ========================================================= */
 
+export const revalidate = 3600;
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://www.themusafirdiaries.com";
@@ -25,12 +28,12 @@ const SITE_NAME = "The Musafir Diaries";
 const FAQ_URL = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/faqs`;
+)}/faq`;
 
 const FAQ_IMAGE = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/images/home/hero/himalayan-hero.webp`;
+)}/images/hero/himalayan-hero.webp`;
 
 const SITE_LOGO = `${SITE_URL.replace(
   /\/$/,
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title:
-    "Frequently Asked Questions ",
+    "Frequently Asked Questions",
 
   description:
     "Find answers about destinations, trip planning, bookings, stays, custom itineraries and Himalayan journeys with The Musafir Diaries.",
@@ -357,10 +360,7 @@ export default async function FAQPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

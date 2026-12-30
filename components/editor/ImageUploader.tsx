@@ -1,9 +1,11 @@
 "use client";
 
+import type { Editor } from "@tiptap/react";
+
 import { ImagePlus } from "lucide-react";
 
 interface ImageUploaderProps {
-  editor: any;
+  editor: Editor;
 }
 
 export default function ImageUploader({

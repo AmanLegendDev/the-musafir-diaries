@@ -1,7 +1,9 @@
 "use client";
 
+import type { Editor } from "@tiptap/react";
+
 interface CharacterCounterProps {
-  editor: any;
+  editor: Editor;
 }
 
 export default function CharacterCounter({

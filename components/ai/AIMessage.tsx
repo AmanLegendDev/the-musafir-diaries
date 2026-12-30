@@ -178,7 +178,7 @@ ${
 
     <div>
       <p className="font-semibold text-slate-900">
-        Altitude AI
+        Musafir AI
       </p>
 
       <p className="text-xs text-emerald-600">

@@ -41,7 +41,7 @@ const blogSchema = new Schema(
     author: {
       type: String,
       required: true,
-      default: "Altitude Escapes",
+      default: "The Musafir Diaries",
     },
 
     tags: [

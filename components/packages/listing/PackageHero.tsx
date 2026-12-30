@@ -11,7 +11,7 @@ export default function PackageHero() {
   return (
     <section className="relative isolate min-h-[620px] overflow-hidden bg-[#071A33] sm:min-h-[680px] lg:min-h-[700px]">
       <Image
-        src="/images/home/hero/himalayan-hero.webp"
+        src="/images/hero/himalayan-hero.webp"
         alt="Himalayan journeys by The Musafir Diaries"
         fill
         priority

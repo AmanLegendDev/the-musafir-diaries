@@ -1,8 +1,11 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import AboutPage from "@/components/about/AboutPage";
 
 import { getAboutFAQs } from "@/lib/queries/about.queries";
+
+export const revalidate = 3600;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -21,7 +24,7 @@ const PAGE_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE },
 
   description: PAGE_DESCRIPTION,
 
@@ -57,7 +60,7 @@ export const metadata: Metadata = {
 
     images: [
       {
-        url: "/images/home/hero/himalayan-hero.webp",
+        url: "/images/hero/himalayan-hero.webp",
         width: 1200,
         height: 630,
         alt:
@@ -75,7 +78,7 @@ export const metadata: Metadata = {
       "Discover the story, values and vision behind The Musafir Diaries.",
 
     images: [
-      "/images/home/hero/himalayan-hero.webp",
+      "/images/hero/himalayan-hero.webp",
     ],
   },
 
@@ -141,7 +144,7 @@ export default async function AboutRoute() {
         },
 
         image:
-          `${SITE_URL}/images/home/hero/himalayan-hero.webp`,
+          `${SITE_URL}/images/hero/himalayan-hero.webp`,
       },
 
       /*
@@ -203,7 +206,7 @@ export default async function AboutRoute() {
           "@type": "ImageObject",
 
           url:
-            `${SITE_URL}/images/home/hero/himalayan-hero.webp`,
+            `${SITE_URL}/images/hero/himalayan-hero.webp`,
         },
 
         inLanguage: "en-IN",
@@ -289,7 +292,7 @@ export default async function AboutRoute() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

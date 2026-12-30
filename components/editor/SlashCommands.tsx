@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useRef,
   forwardRef,
   useImperativeHandle,
   useState,
@@ -12,7 +11,7 @@ import { slashItems } from "./SlashItems";
 interface SlashCommandsProps {
   items: typeof slashItems;
 
-  command: (item: any) => void;
+  command: (item: (typeof slashItems)[number]) => void;
 
   selectedIndex: number;
 }
@@ -30,21 +29,16 @@ const SlashCommands = forwardRef<
   {
     items,
     command,
-    selectedIndex,
   },
   ref
 ) {
-  if (!items.length) {
-    return null;
-  }
-
-  const [selected, setSelected] =
-  useState(0);
-
-  const divRef = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState(0);
+  const active = selected < items.length ? selected : 0;
 
   useImperativeHandle(ref, () => ({
   onKeyDown: ({ event }) => {
+
+    if (!items.length) return false;
 
     if (event.key === "ArrowUp") {
 
@@ -76,7 +70,7 @@ const SlashCommands = forwardRef<
 
       event.preventDefault();
 
-      command(items[selected]);
+      command(items[active]);
 
       return true;
     }
@@ -84,6 +78,8 @@ const SlashCommands = forwardRef<
     return false;
   },
 }));
+
+  if (!items.length) return null;
 
   return (
     <div
@@ -152,7 +148,7 @@ const SlashCommands = forwardRef<
                 transition
 
                 ${
-                  selected  ===
+                  active ===
                   index
                     ? "bg-emerald-50"
                     : "hover:bg-slate-50"

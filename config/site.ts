@@ -1,24 +1,24 @@
 export const siteConfig = {
   // Brand
-  name: "Altitude Escapes",
-  shortName: "Altitude",
+  name: "The Musafir Diaries",
+  shortName: "Musafir",
   tagline: "Every Journey Begins With Trust.",
 
   // URLs
-  url: "https://altitude-escapes.vercel.app",
+  url: "https://www.themusafirdiaries.com",
   basePath: "/",
 
   // Company
   company: {
-    name: "Altitude Escapes",
-    legalName: "Altitude Escapes",
+    name: "The Musafir Diaries",
+    legalName: "The Musafir Diaries",
   },
 
   // Contact
   contact: {
     email: "themusafirdiariescontact@gmail.com",
-    phone: "+91 9876543210",
-    whatsapp: "+919876543210",
+    phone: "+91 8262946566",
+    whatsapp: "+918262946566",
   },
 
   // Location
@@ -30,11 +30,11 @@ export const siteConfig = {
 
   // Branding
   logo: {
-    light: "/logos/logo-light.svg",
-    dark: "/logos/logo-dark.svg",
-    icon: "/logos/logo-icon.svg",
+    light: "/images/brand/musafir-diaries-logo.webp",
+    dark: "/images/brand/musafir-diaries-logo.webp",
+    icon: "/images/brand/musafir-diaries-logo-mark.webp",
     favicon: "/favicon.ico",
-    og: "/images/og-image.jpg",
+    og: "/og-image.jpg",
   },
 
   // Social
@@ -48,7 +48,7 @@ export const siteConfig = {
 
   // SEO
   seo: {
-    title: "Altitude Escapes",
+    title: "The Musafir Diaries",
     description:
       "Premium travel experiences crafted with trust, comfort and unforgettable adventures.",
     keywords: [
@@ -59,7 +59,7 @@ export const siteConfig = {
       "Holiday Packages",
       "Shimla Tours",
       "Himachal Tours",
-      "Altitude Escapes",
+      "The Musafir Diaries",
     ],
   },
 } as const;

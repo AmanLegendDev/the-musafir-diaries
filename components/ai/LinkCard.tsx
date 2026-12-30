@@ -23,7 +23,7 @@ export default function LinkCard({
   let subtitle = "Visit page";
   let icon = <ArrowRight size={20} />;
 
-  let gradient =
+  const gradient =
     "from-emerald-600 to-teal-600";
 
   if (url.includes("/booking")) {

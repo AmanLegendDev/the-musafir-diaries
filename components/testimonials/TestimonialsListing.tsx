@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+
+import { Suspense, useEffect, useMemo, useState } from "react";
 
 import TestimonialFilters, {
   type TestimonialRatingFilter,
@@ -52,42 +54,36 @@ function sortTestimonials(
   });
 }
 
-export default function TestimonialsListing({
+export default function TestimonialsListing(props: Props) {
+  return (
+    <Suspense fallback={<ListingContent {...props} />}>
+      <FilteredListing {...props} />
+    </Suspense>
+  );
+}
+
+function FilteredListing(props: Props) {
+  const params = useSearchParams();
+  return <ListingContent {...props} query={params.toString()} />;
+}
+
+function ListingContent({
+  query,
   testimonials,
-}: Props) {
-  const [search, setSearch] = useState("");
-  const [rating, setRating] =
-    useState<TestimonialRatingFilter>("all");
-  const [sort, setSort] =
-    useState<TestimonialSort>("featured");
+}: Props & { query?: string }) {
+  const params = new URLSearchParams(query ?? "");
+  const [search, setSearch] = useState(params.get("search") ?? "");
+  const initialRating = params.get("rating");
+  const initialSort = params.get("sort");
+  const [rating, setRating] = useState<TestimonialRatingFilter>(
+    initialRating === "5" || initialRating === "4" || initialRating === "3" ? initialRating : "all"
+  );
+  const [sort, setSort] = useState<TestimonialSort>(
+    initialSort === "highest-rated" || initialSort === "latest" ? initialSort : "featured"
+  );
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-
-    const initialSearch = params.get("search") ?? "";
-    const initialRating = params.get("rating");
-    const initialSort = params.get("sort");
-
-    setSearch(initialSearch);
-
-    if (
-      initialRating === "5" ||
-      initialRating === "4" ||
-      initialRating === "3"
-    ) {
-      setRating(initialRating);
-    }
-
-    if (
-      initialSort === "featured" ||
-      initialSort === "highest-rated" ||
-      initialSort === "latest"
-    ) {
-      setSort(initialSort);
-    }
-  }, []);
-
-  useEffect(() => {
+    if (query === undefined) return;
     const params = new URLSearchParams(window.location.search);
 
     if (search.trim()) {
@@ -108,14 +104,14 @@ export default function TestimonialsListing({
       params.delete("sort");
     }
 
-    const query = params.toString();
+    const queryString = params.toString();
 
-    const nextUrl = query
-      ? `${window.location.pathname}?${query}`
+    const nextUrl = queryString
+      ? `${window.location.pathname}?${queryString}`
       : window.location.pathname;
 
     window.history.replaceState({}, "", nextUrl);
-  }, [search, rating, sort]);
+  }, [query, search, rating, sort]);
 
   const filteredTestimonials = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();

@@ -1,5 +1,7 @@
 "use server";
 
+import { isAdmin } from "@/lib/access";
+
 import { revalidatePath } from "next/cache";
 
 import connectDB from "@/lib/db";
@@ -9,8 +11,9 @@ import Package from "@/models/package.model";
 /* Create Package */
 /* ---------------------------------------- */
 
-export async function createPackage(data: any) {
+export async function createPackage(data: Record<string, unknown> & { slug: string }) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const existingPackage =
@@ -59,9 +62,10 @@ export async function createPackage(data: any) {
 
 export async function updatePackage(
   id: string,
-  data: any
+  data: Record<string, unknown> & { slug: string }
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const packageData =
@@ -117,6 +121,7 @@ export async function deletePackage(
   id: string
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const packageData =
@@ -159,6 +164,7 @@ export async function toggleFeaturedPackage(
   id: string
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const packageData =
@@ -212,6 +218,7 @@ export async function updatePackageStatus(
   status: "active" | "inactive"
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const packageData =

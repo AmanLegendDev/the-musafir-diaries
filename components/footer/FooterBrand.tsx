@@ -67,7 +67,7 @@ export default function FooterBrand({
               text-white
             "
           >
-            Altitude Escapes
+            The Musafir Diaries
           </h3>
 
           <p

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import BlogFeatured from "./BlogFeatured";
@@ -30,14 +30,28 @@ type Props = {
 
 const DEFAULT_SORT: BlogSort = "latest";
 
-export default function BlogListing({
+export default function BlogListing(props: Props) {
+  return (
+    <Suspense fallback={<ListingContent {...props} />}>
+      <FilteredListing {...props} />
+    </Suspense>
+  );
+}
+
+function FilteredListing(props: Props) {
+  const params = useSearchParams();
+  return <ListingContent {...props} query={params.toString()} />;
+}
+
+function ListingContent({
+  query = "",
   blogs,
   featuredBlog,
   categories,
-}: Props) {
+}: Props & { query?: string }) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const searchParams = new URLSearchParams(query);
 
   const initialSearch = searchParams.get("search") || "";
   const initialCategory = searchParams.get("category") || "";
@@ -50,12 +64,12 @@ export default function BlogListing({
 
   const filteredBlogs = useMemo(
     () =>
-      filterBlogs(blogs, {
+      filterBlogs(featuredBlog && (search.trim() || category) ? [featuredBlog, ...blogs] : blogs, {
         search,
         category,
         sort,
       }),
-    [blogs, search, category, sort]
+    [blogs, featuredBlog, search, category, sort]
   );
 
   const selectedCategory = categories.find(

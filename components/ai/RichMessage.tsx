@@ -22,9 +22,7 @@ export default function RichMessage({
     <div className="space-y-3">
       {parts.map((part, index) => {
         const isUrl =
-          urlRegex.test(part);
-
-        urlRegex.lastIndex = 0;
+          index % 2 === 1;
 
         if (isUrl) {
           return (

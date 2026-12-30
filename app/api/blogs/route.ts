@@ -1,3 +1,5 @@
+import { revalidatePath } from "next/cache";
+import { isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 
 import connectDB from "@/lib/db";
@@ -5,6 +7,8 @@ import Blog from "@/models/blog.model";
 import { blogSchema } from "@/lib/validations/blog";
 
 export async function GET() {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -36,6 +40,8 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -88,6 +94,9 @@ export async function POST(req: Request) {
           ? new Date()
           : null,
     });
+
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(
       {

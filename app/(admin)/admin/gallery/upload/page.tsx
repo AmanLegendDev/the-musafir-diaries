@@ -24,7 +24,7 @@ const [error, setError] = useState("");
 
 const updateField = (
   key: keyof typeof form,
-  value: any
+  value: string | number | boolean
 ) => {
   setForm((prev) => ({
     ...prev,
@@ -62,8 +62,8 @@ const handleSubmit = async () => {
 
     router.push("/admin/gallery");
     router.refresh();
-  } catch (err: any) {
-    setError(err.message);
+  } catch (err) {
+    setError(err instanceof Error ? err.message : "Upload failed.");
   } finally {
     setLoading(false);
   }

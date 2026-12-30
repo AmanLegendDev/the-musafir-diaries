@@ -1,3 +1,5 @@
+import { revalidatePath } from "next/cache";
+import { isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 
 import connectDB from "@/lib/db";
@@ -7,6 +9,8 @@ import Destination from "@/models/destination.model";
 import { destinationSchema } from "@/lib/validations/destination";
 
 export async function POST(req: Request) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -49,6 +53,9 @@ export async function POST(req: Request) {
     const destination =
       await Destination.create(body);
 
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
+
     return NextResponse.json({
       success: true,
       data: destination,
@@ -73,8 +80,11 @@ export async function GET() {
   try {
     await connectDB();
 
+    const admin = await isAdmin();
+    const query = Destination.find(admin ? {} : { status: "active" });
+    if (!admin) query.select("name slug city state country status");
     const destinations =
-      await Destination.find()
+      await query
         .sort({ createdAt: -1 });
 
     return NextResponse.json({

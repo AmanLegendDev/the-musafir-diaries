@@ -1,11 +1,13 @@
 "use client";
 
+import type { Editor } from "@tiptap/react";
+
 import {
   BookOpen,
 } from "lucide-react";
 
 interface ReadingTimeProps {
-  editor: any;
+  editor: Editor;
 }
 
 export default function ReadingTime({

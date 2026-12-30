@@ -1,3 +1,4 @@
+import { CONTACT_CONFIG } from "@/lib/config/contact";
 import { detectIntent } from "./intent";
 
 import { buildAIContext } from "./context";
@@ -22,10 +23,10 @@ export async function searchKnowledge(
 ) {
   const intent = detectIntent(message);
 
-  let packages: any[] = [];
-  let blogs: any[] = [];
-  let gallery: any[] = [];
-  let testimonials: any[] = [];
+  let packages: Awaited<ReturnType<typeof getRelevantPackages>> = [];
+  let blogs: Awaited<ReturnType<typeof getBlogs>> = [];
+  let gallery: Awaited<ReturnType<typeof getGalleryImages>> = [];
+  let testimonials: Awaited<ReturnType<typeof getTestimonials>> = [];
 
   switch (intent.type) {
     case "package":
@@ -70,16 +71,8 @@ export async function searchKnowledge(
     packages,
     blogs,
     contact: {
-      phone: "+91 XXXXXXXXXX",
-
-      email:
-        "info@altitudeescapes.com",
-
-      address:
-        "Dhalli, Shimla, Himachal Pradesh",
-
-      hours:
-        "Mon - Sat : 9:00 AM - 7:00 PM",
+      phone: CONTACT_CONFIG.phone.display,
+      email: CONTACT_CONFIG.email.display,
     },
   });
 

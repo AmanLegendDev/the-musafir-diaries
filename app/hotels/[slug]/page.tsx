@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import HotelBreadcrumb from "@/components/hotels/detail/HotelBreadcrumb";
@@ -11,7 +13,7 @@ import HotelGallery from "@/components/hotels/detail/HotelGallery";
 import HotelFAQs from "@/components/hotels/detail/HotelFAQs";
 import RelatedHotels from "@/components/hotels/detail/RelatedHotels";
 import HotelCTA from "@/components/hotels/detail/HotelCTA";
-import HotelNotFound from "@/components/hotels/detail/HotelNotFound";
+import { notFound } from "next/navigation";
 
 import connectDB from "@/lib/db";
 import Hotel from "@/models/hotel.model";
@@ -98,6 +100,8 @@ type FAQData = {
    SITE CONFIG
 ========================================================= */
 
+export const revalidate = 3600;
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://www.themusafirdiaries.com";
@@ -131,7 +135,7 @@ function getAbsoluteUrl(path: string) {
    GET HOTEL
 ========================================================= */
 
-async function getHotelBySlug(
+const getHotelBySlug = cache(async function getHotelBySlug(
   slug: string,
 ): Promise<HotelData | null> {
   await connectDB();
@@ -153,7 +157,7 @@ async function getHotelBySlug(
   return JSON.parse(
     JSON.stringify(hotel),
   );
-}
+});
 
 /* =========================================================
    GET HOTEL FAQS
@@ -233,8 +237,7 @@ export async function generateMetadata({
 
   if (!hotel) {
     return {
-      title:
-        "Stay Not Found | The Musafir Diaries",
+      title: "Stay Not Found",
 
       description:
         "The stay you are looking for could not be found.",
@@ -272,7 +275,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
 
-    title,
+    title: { absolute: title },
 
     description,
 
@@ -366,7 +369,7 @@ export default async function HotelDetailPage({
    */
 
   if (!hotel) {
-    return <HotelNotFound />;
+    notFound();
   }
 
   const destination =
@@ -823,10 +826,7 @@ export default async function HotelDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

@@ -46,10 +46,10 @@ export default function BlogHero({ blog }: Props) {
             <Link
               href={
                 blog.category.slug
-                  ? `/blog?category=${encodeURIComponent(
+                  ? `/blogs?category=${encodeURIComponent(
                       blog.category.slug
                     )}`
-                  : "/blog"
+                  : "/blogs"
               }
               className="inline-flex rounded-full border border-[#087E8B]/20 bg-[#087E8B]/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#087E8B] transition hover:bg-[#087E8B]/10"
             >

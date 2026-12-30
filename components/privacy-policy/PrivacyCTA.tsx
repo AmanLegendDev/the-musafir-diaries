@@ -42,7 +42,7 @@ export default function PrivacyCTA() {
 
             <p className="mt-6 max-w-2xl text-sm leading-7 text-white/50 sm:text-base sm:leading-8">
               If you have a question about this policy, your
-              information or your next journey, we're happy to hear
+              information or your next journey, we&apos;re happy to hear
               from you.
             </p>
 

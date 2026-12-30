@@ -15,11 +15,12 @@ export interface SessionPayload extends JWTPayload {
   role: "admin";
 }
 
-const COOKIE_NAME = "altitude_session";
+const COOKIE_NAME = "musafir_admin";
 
 export async function createToken(payload: SessionPayload) {
   return new SignJWT(payload)
     .setProtectedHeader({ alg: "HS256" })
+    .setAudience("musafir-admin")
     .setIssuedAt()
     .setExpirationTime("7d")
     .sign(secret);
@@ -27,7 +28,10 @@ export async function createToken(payload: SessionPayload) {
 
 export async function verifyToken(token: string): Promise<SessionPayload | null> {
   try {
-    const { payload } = await jwtVerify(token, secret);
+    const { payload } = await jwtVerify(token, secret, {
+      audience: "musafir-admin",
+      algorithms: ["HS256"],
+    });
 
     return payload as SessionPayload;
   } catch {

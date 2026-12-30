@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 
@@ -21,12 +21,26 @@ interface PackageListingProps {
   packages: IPackage[];
 }
 
-export default function PackageListing({
+export default function PackageListing(props: PackageListingProps) {
+  return (
+    <Suspense fallback={<ListingContent {...props} />}>
+      <FilteredListing {...props} />
+    </Suspense>
+  );
+}
+
+function FilteredListing(props: PackageListingProps) {
+  const params = useSearchParams();
+  return <ListingContent {...props} query={params.toString()} />;
+}
+
+function ListingContent({
+  query,
   packages,
-}: PackageListingProps) {
+}: PackageListingProps & { query?: string }) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const searchParams = new URLSearchParams(query ?? "");
 
   const [filters, setFilters] =
     useState<PackageFilterState>({
@@ -51,6 +65,7 @@ export default function PackageListing({
     filters.featured === "featured";
 
   useEffect(() => {
+    if (query === undefined) return;
     const timeout = window.setTimeout(() => {
       const params = new URLSearchParams();
 
@@ -96,6 +111,7 @@ export default function PackageListing({
       window.clearTimeout(timeout);
     };
   }, [
+    query,
     filters,
     pathname,
     router,

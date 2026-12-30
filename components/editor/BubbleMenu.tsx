@@ -1,5 +1,7 @@
 "use client";
 
+import type { Editor } from "@tiptap/react";
+
 import {
   BubbleMenu as TiptapBubbleMenu,
 } from "@tiptap/react/menus";
@@ -12,7 +14,7 @@ import {
 } from "lucide-react";
 
 interface BubbleMenuProps {
-  editor: any;
+  editor: Editor;
 }
 
 export default function BubbleMenu({

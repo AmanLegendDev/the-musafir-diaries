@@ -1,3 +1,4 @@
+import { allowReceipt, isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
@@ -62,6 +63,8 @@ function parseTravelDate(value: string) {
 /* -------------------------------------------------------------------------- */
 
 export async function GET(request: Request) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -463,6 +466,8 @@ export async function POST(
         emailError,
       );
     }
+
+    await allowReceipt("inquiries", inquiry._id.toString());
 
     return NextResponse.json(
       {

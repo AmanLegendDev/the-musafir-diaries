@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
       email,
     }).select("+password");
 
-    if (!user) {
+    if (!user || user.role !== "admin") {
       return NextResponse.json(
         {
           success: false,

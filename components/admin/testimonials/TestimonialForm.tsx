@@ -394,7 +394,7 @@ export default function TestimonialForm({
                 />
 
                 <div className="mt-2 flex justify-between text-xs text-slate-400">
-                  <span>Write the review in the customer's authentic voice.</span>
+                  <span>Write the review in the customer&apos;s authentic voice.</span>
                   <span>{form.review.length} characters</span>
                 </div>
               </div>

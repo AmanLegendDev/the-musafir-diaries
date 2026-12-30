@@ -54,8 +54,7 @@ export default function CTASection() {
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-300">
 
             The mountains are waiting, unforgettable experiences are calling,
-            and your next adventure is just one step away. Let Altitude
-            Escapes turn your dream journey into reality.
+            and your next adventure is just one step away. Let The Musafir Diaries turn your dream journey into reality.
 
           </p>
 

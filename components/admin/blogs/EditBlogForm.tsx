@@ -120,7 +120,7 @@ export default function EditBlogForm({
         blog.category
       ),
       author:
-        blog.author || "Altitude Escapes",
+        blog.author || "The Musafir Diaries",
       tags: blog.tags || [],
       readTime:
         blog.readTime || "",

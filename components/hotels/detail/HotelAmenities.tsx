@@ -133,7 +133,7 @@ export default function HotelAmenities({
             <h2 className="mt-6 text-3xl font-semibold leading-tight tracking-[-0.03em] text-[#071A33] sm:text-4xl">
               Everything you need,
               <span className="block text-[#087E8B]">
-                nothing you don't.
+                nothing you don&apos;t.
               </span>
             </h2>
 

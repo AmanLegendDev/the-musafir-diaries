@@ -57,7 +57,7 @@ const sections: FooterSection[] = [
       { label: "Manali", href: "/destinations/manali" },
       { label: "Spiti Valley", href: "/destinations/spiti-valley" },
       { label: "Kasol", href: "/destinations/kasol" },
-      { label: "Dharamshala", href: "/destinations/dharamshala" },
+      { label: "Dharamshala", href: "/destinations/dharamshala-dalhousie" },
     ],
   },
   {
@@ -66,7 +66,7 @@ const sections: FooterSection[] = [
       { label: "About Us", href: "/about" },
       { label: "Contact", href: "/contact" },
       { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Terms & Conditions", href: "/terms" },
+      { label: "Terms & Conditions", href: "/terms-and-conditions" },
       { label: "FAQs", href: "/faq" },
     ],
   },

@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -40,6 +41,8 @@ interface PackagePageProps {
 /* =========================================================
    SITE CONFIG
 ========================================================= */
+
+export const revalidate = 3600;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -86,8 +89,7 @@ export async function generateMetadata({
 
   if (!packageData) {
     return {
-      title:
-        "Journey Not Found | The Musafir Diaries",
+      title: "Journey Not Found",
 
       description:
         "The requested Himalayan journey could not be found.",
@@ -125,7 +127,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
 
-    title,
+    title: { absolute: title },
 
     description,
 
@@ -718,10 +720,7 @@ export default async function PackageDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

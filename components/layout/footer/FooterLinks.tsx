@@ -10,7 +10,7 @@ const EXPLORE_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "Our Story", href: "/about" },
-  { label: "Why Musafir Diaries", href: "/about#why-musafir" },
+  { label: "Why Musafir Diaries", href: "/#why-musafir" },
   { label: "FAQs", href: "/faq" },
   { label: "Contact Us", href: "/contact" },
   { label: "Plan Your Journey", href: "/inquiry" },

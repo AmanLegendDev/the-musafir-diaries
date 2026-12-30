@@ -10,11 +10,13 @@ import Blog from "@/models/blog.model";
    SITE CONFIG
 ========================================================= */
 
+export const revalidate = 3600;
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://www.themusafirdiaries.com";
 
-const BASE_URL = SITE_URL.replace(/\/$/, "");
+const BASE_URL = SITE_URL.replace(/\/+$/, "");
 
 /* =========================================================
    STATIC ROUTES
@@ -52,7 +54,7 @@ const STATIC_ROUTES = [
   },
 
   {
-    path: "/blog",
+    path: "/blogs",
     changeFrequency: "daily" as const,
     priority: 0.9,
   },
@@ -64,7 +66,7 @@ const STATIC_ROUTES = [
   },
 
   {
-    path: "/faqs",
+    path: "/faq",
     changeFrequency: "monthly" as const,
     priority: 0.6,
   },
@@ -301,7 +303,7 @@ export default async function sitemap(): Promise<
       )
       .map((blog) => ({
         url: createUrl(
-          `/blog/${encodeURIComponent(
+          `/blogs/${encodeURIComponent(
             blog.slug,
           )}`,
         ),

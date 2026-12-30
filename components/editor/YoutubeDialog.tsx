@@ -1,5 +1,7 @@
 "use client";
 
+import type { Editor } from "@tiptap/react";
+
 import { useState } from "react";
 
 import {
@@ -8,7 +10,7 @@ import {
 } from "lucide-react";
 
 interface YoutubeDialogProps {
-  editor: any;
+  editor: Editor;
 }
 
 export default function YoutubeDialog({

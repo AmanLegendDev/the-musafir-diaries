@@ -628,7 +628,7 @@ export default function StepTwo() {
       {selectedPackage && (
         <BookingPriceCard
           adults={adults}
-          children={
+          childrenCount={
             childrenCount
           }
           adultTotal={

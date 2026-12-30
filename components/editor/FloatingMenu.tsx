@@ -1,5 +1,7 @@
 "use client";
 
+import type { Editor } from "@tiptap/react";
+
 import {
   FloatingMenu as TiptapFloatingMenu,
 } from "@tiptap/react/menus";
@@ -13,7 +15,7 @@ import {
 } from "lucide-react";
 
 interface FloatingMenuProps {
-  editor: any;
+  editor: Editor;
 }
 
 export default function FloatingMenu({

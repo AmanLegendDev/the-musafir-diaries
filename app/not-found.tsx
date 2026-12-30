@@ -229,7 +229,7 @@ export default function NotFound() {
 
         <div className="mt-16 border-t border-white/10 pt-6">
           <p className="text-sm font-medium text-slate-500">
-            Altitude Escapes
+            The Musafir Diaries
           </p>
 
           <p className="mt-1 text-xs text-slate-600">

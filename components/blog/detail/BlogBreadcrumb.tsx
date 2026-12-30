@@ -40,7 +40,7 @@ export default function BlogBreadcrumb({
 
             {categorySlug ? (
               <Link
-                href={`/blog?category=${encodeURIComponent(categorySlug)}`}
+                href={`/blogs?category=${encodeURIComponent(categorySlug)}`}
                 className="max-w-[180px] shrink-0 truncate text-xs font-medium text-[#071A33]/45 transition hover:text-[#087E8B]"
               >
                 {categoryName}

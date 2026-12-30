@@ -1,11 +1,11 @@
 export const SEO = {
-  DEFAULT_OG_IMAGE: "/images/og-image.jpg",
+  DEFAULT_OG_IMAGE: "/og-image.jpg",
 
   TWITTER_CARD: "summary_large_image",
 
   LOCALE: "en_IN",
 
-  SITE_NAME: "Altitude Escapes",
+  SITE_NAME: "The Musafir Diaries",
 
   ROBOTS: {
     INDEX: true,

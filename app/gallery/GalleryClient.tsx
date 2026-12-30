@@ -48,17 +48,8 @@ export default function GalleryClient({
     );
   }, [images, activeCategory]);
 
-  const featuredImages = useMemo(() => {
-    const featured = filteredImages.filter(
-      (image) => image.featured
-    );
-
-    if (featured.length >= 5) {
-      return featured.slice(0, 5);
-    }
-
-    return filteredImages.slice(0, 5);
-  }, [filteredImages]);
+  const featured = filteredImages.filter((image) => image.featured);
+  const featuredImages = (featured.length >= 5 ? featured : filteredImages).slice(0, 5);
 
   const openLightbox = (index: number) => {
     setSelectedIndex(index);
