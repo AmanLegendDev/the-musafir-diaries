@@ -64,6 +64,7 @@ export default async function EditCategoryPage({
 
       <div className="mt-8">
         <CategoryForm
+      key={id}
           mode="edit"
           categoryId={id}
           defaultValues={data}

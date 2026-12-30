@@ -45,8 +45,7 @@ export const bookingSchema = z
           .int()
           .min(0)
           .max(17),
-      )
-      .default([]),
+      ),
 
     pickupLocation: z
       .string()

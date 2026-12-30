@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -75,24 +75,7 @@ export default function TestimonialForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (!initialData) return;
 
-    setForm({
-      ...DEFAULT_FORM,
-      ...initialData,
-      name: initialData.name ?? "",
-      designation: initialData.designation ?? "",
-      location: initialData.location ?? "",
-      image: initialData.image ?? "",
-      rating: initialData.rating ?? 5,
-      review: initialData.review ?? "",
-      trip: initialData.trip ?? "",
-      featured: initialData.featured ?? false,
-      order: initialData.order ?? 0,
-      active: initialData.active ?? true,
-    });
-  }, [initialData]);
 
   const updateField = <K extends keyof TestimonialFormData>(
     key: K,

@@ -2,13 +2,12 @@
 import CloudinaryUploader from "@/components/admin/shared/CloudinaryUploader";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function AddDestinationPage() {
   const router = useRouter();
 
   const [name, setName] = useState("");
-  const [slug, setSlug] = useState("");
 
   const [shortDescription, setShortDescription] = useState("");
   const [description, setDescription] = useState("");
@@ -58,9 +57,7 @@ const [featuredOrder, setFeaturedOrder] = useState(0);
     .replace(/--+/g, "-");
 }
 
-useEffect(() => {
-  setSlug(generateSlug(name));
-}, [name]);
+const slug = generateSlug(name);
 
 function validate() {
   const newErrors: {

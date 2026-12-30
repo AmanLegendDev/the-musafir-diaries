@@ -49,37 +49,21 @@ export default function TestimonialListing() {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
 
-  const fetchTestimonials = async () => {
-    try {
-      setLoading(true);
-      setError("");
-
-      const response = await fetch("/api/testimonials", {
-        cache: "no-store",
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result?.message || "Failed to fetch testimonials."
-        );
-      }
-
-      setTestimonials(Array.isArray(result?.data) ? result.data : []);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Failed to fetch testimonials."
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchTestimonials();
+    const controller = new AbortController();
+    void fetch("/api/testimonials", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result?.message || "Failed to fetch testimonials.");
+        if (!controller.signal.aborted) setTestimonials(Array.isArray(result?.data) ? result.data : []);
+      })
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Failed to fetch testimonials.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
   }, []);
 
   const stats = useMemo(() => {

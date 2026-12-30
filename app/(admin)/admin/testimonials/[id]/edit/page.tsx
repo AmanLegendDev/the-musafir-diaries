@@ -27,6 +27,7 @@ export default async function EditTestimonialPage({ params }: Props) {
 
   return (
     <TestimonialForm
+      key={id}
       mode="edit"
       initialData={serialized}
     />

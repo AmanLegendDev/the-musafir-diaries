@@ -1,16 +1,12 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
-  FormProvider,
-  useForm,
+  useFormContext,
 } from "react-hook-form";
 import { toast } from "sonner";
-
-import { bookingSchema } from "@/lib/validations/booking.schema";
 
 import StepOne from "./StepOne";
 import StepTwo from "./StepTwo";
@@ -29,31 +25,7 @@ export default function BookingWizard({
   const [currentStep, setCurrentStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
 
-  const methods = useForm<BookingFormData>({
-    resolver: zodResolver(bookingSchema) as any,
-    mode: "onTouched",
-
-    defaultValues: {
-      package: "",
-
-      customerName: "",
-      phone: "",
-      email: "",
-
-      travelDate: "",
-
-      adults: 2,
-
-      childrenCount: 0,
-      childrenAges: [],
-
-      pickupLocation: "",
-
-      specialRequest: "",
-
-      totalPrice: 0,
-    },
-  });
+  const methods = useFormContext<BookingFormData>();
 
   const {
     trigger,
@@ -249,16 +221,6 @@ export default function BookingWizard({
         data.specialRequest ?? "",
     };
 
-    console.log(
-      "BOOKING SUBMIT — REVIEW STEP:",
-      currentStep,
-    );
-
-    console.log(
-      "BOOKING PAYLOAD:",
-      payload,
-    );
-
     try {
       setSubmitting(true);
 
@@ -387,7 +349,6 @@ export default function BookingWizard({
   /* -------------------------------------------------------------------------- */
 
   return (
-    <FormProvider {...methods}>
       <form
         onSubmit={handleFormSubmit}
       >
@@ -570,6 +531,5 @@ export default function BookingWizard({
           </div>
         </div>
       </form>
-    </FormProvider>
   );
 }
