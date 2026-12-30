@@ -4,7 +4,7 @@ import {
 
 interface BookingPriceCardProps {
   adults: number;
-  children: number;
+  childrenCount: number;
   adultTotal: number;
   childTotal: number;
   total: number;
@@ -12,7 +12,7 @@ interface BookingPriceCardProps {
 
 export default function BookingPriceCard({
   adults,
-  children,
+  childrenCount,
   adultTotal,
   childTotal,
   total,
@@ -61,7 +61,7 @@ export default function BookingPriceCard({
             </p>
           </div>
 
-          {children > 0 && (
+          {childrenCount > 0 && (
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-sm font-medium text-[#071A33]">
@@ -69,8 +69,8 @@ export default function BookingPriceCard({
                 </p>
 
                 <p className="mt-0.5 text-xs text-[#071A33]/40">
-                  {children}{" "}
-                  {children === 1
+                  {childrenCount}{" "}
+                  {childrenCount === 1
                     ? "child"
                     : "children"}
                 </p>

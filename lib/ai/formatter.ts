@@ -1,14 +1,14 @@
-import { IPackage } from "@/models/package.model";
+import type { getRelevantPackages, getBlogs, getTestimonials, getGalleryImages } from "./queries";
 
 export function formatPackages(
-  packages: any[]
+  packages: Awaited<ReturnType<typeof getRelevantPackages>>
 ): string {
   if (!packages.length) {
     return "No packages available.";
   }
 
   return packages
-    .map((pkg: any, index: number) => {
+    .map((pkg, index: number) => {
       return `
 ━━━━━━━━━━━━━━━━━━━━━━
 
@@ -73,14 +73,14 @@ ${pkg.status}
 }
 
 export function formatBlogs(
-  blogs: any[]
+  blogs: Awaited<ReturnType<typeof getBlogs>>
 ): string {
   if (!blogs.length) {
     return "No blogs available.";
   }
 
   return blogs
-    .map((blog: any) => {
+    .map((blog) => {
       return `
 ━━━━━━━━━━━━━━━━━━━━━━
 
@@ -107,14 +107,14 @@ ${blog.tags?.join(", ") || "-"}
 }
 
 export function formatTestimonials(
-  testimonials: any[]
+  testimonials: Awaited<ReturnType<typeof getTestimonials>>
 ): string {
   if (!testimonials.length) {
     return "No testimonials available.";
   }
 
   return testimonials
-    .map((item: any) => {
+    .map((item) => {
       return `
 ━━━━━━━━━━━━━━━━━━━━━━
 
@@ -138,14 +138,14 @@ ${item.review}
 }
 
 export function formatGallery(
-  images: any[]
+  images: Awaited<ReturnType<typeof getGalleryImages>>
 ): string {
   if (!images.length) {
     return "No gallery images available.";
   }
 
   return images
-    .map((image: any) => {
+    .map((image) => {
       return `
 ━━━━━━━━━━━━━━━━━━━━━━
 

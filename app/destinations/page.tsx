@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 
 import type { Metadata } from "next";
 
@@ -8,6 +9,8 @@ import DestinationHero from "@/components/destinations/listing/DestinationHero";
 import DestinationListing from "./DestinationListing";
 import DestinationCTA from "@/components/destinations/listing/DestinationCTA";
 import DestinationFAQ from "@/components/destinations/listing/DestinationFAQ";
+
+export const revalidate = 3600;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -253,7 +256,7 @@ export default async function DestinationsPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

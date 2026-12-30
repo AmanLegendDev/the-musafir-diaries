@@ -27,7 +27,7 @@ export default function HotelNotFound() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-lg text-sm leading-7 text-[#071A33]/50 sm:text-base">
-            We couldn't find the hotel you're looking
+            We couldn&apos;t find the hotel you&apos;re looking
             for. It may no longer be available or the
             link may have changed.
           </p>

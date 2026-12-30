@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import BlogBreadcrumb from "@/components/blog/detail/BlogBreadcrumb";
@@ -7,7 +8,7 @@ import BlogArticle from "@/components/blog/detail/BlogArticle";
 import BlogTags from "@/components/blog/detail/BlogTags";
 import RelatedBlogs from "@/components/blog/detail/RelatedBlogs";
 import BlogCTA from "@/components/blog/detail/BlogCTA";
-import BlogNotFound from "@/components/blog/detail/BlogNotFound";
+import { notFound } from "next/navigation";
 
 import {
   getBlogBySlug,
@@ -25,6 +26,8 @@ type BlogCategory = {
   name?: string;
   slug?: string;
 };
+
+export const revalidate = 3600;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -76,7 +79,7 @@ export async function generateMetadata({
 
   if (!blog) {
     return {
-      title: "Story Not Found | The Musafir Diaries",
+      title: "Story Not Found",
 
       description:
         "The travel story you are looking for could not be found.",
@@ -88,16 +91,18 @@ export async function generateMetadata({
     };
   }
 
+  const seoTitle = blog.seoTitle?.trim();
   const title =
-    blog.seoTitle?.trim() ||
-    `${blog.title} | The Musafir Diaries`;
+    seoTitle && seoTitle !== blog.seoDescription?.trim()
+      ? seoTitle
+      : `${blog.title} | The Musafir Diaries`;
 
   const description =
     blog.seoDescription?.trim() ||
     blog.excerpt;
 
   const canonicalUrl =
-    getAbsoluteUrl(`/blog/${blog.slug}`);
+    getAbsoluteUrl(`/blogs/${blog.slug}`);
 
   const featuredImage = blog.featuredImage
     ? getAbsoluteUrl(blog.featuredImage)
@@ -106,7 +111,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
 
-    title,
+    title: { absolute: title },
 
     description,
 
@@ -219,7 +224,7 @@ export default async function BlogDetailPage({
    */
 
   if (!blog) {
-    return <BlogNotFound />;
+    notFound();
   }
 
   /*
@@ -254,7 +259,7 @@ export default async function BlogDetailPage({
    */
 
   const blogUrl =
-    getAbsoluteUrl(`/blog/${blog.slug}`);
+    getAbsoluteUrl(`/blogs/${blog.slug}`);
 
   const blogImage = blog.featuredImage
     ? getAbsoluteUrl(blog.featuredImage)
@@ -437,7 +442,7 @@ export default async function BlogDetailPage({
       name: "Journal",
 
       item:
-        getAbsoluteUrl("/blog"),
+        getAbsoluteUrl("/blogs"),
     },
   ];
 
@@ -451,11 +456,11 @@ export default async function BlogDetailPage({
 
       item: category.slug
         ? getAbsoluteUrl(
-            `/blog?category=${encodeURIComponent(
+            `/blogs?category=${encodeURIComponent(
               category.slug,
             )}`,
           )
-        : getAbsoluteUrl("/blog"),
+        : getAbsoluteUrl("/blogs"),
     });
   }
 
@@ -503,10 +508,7 @@ export default async function BlogDetailPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

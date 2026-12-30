@@ -1,6 +1,6 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import HotelHero from "@/components/hotels/listing/HotelHero";
 import HotelListing from "@/components/hotels/listing/HotelListing";
@@ -15,7 +15,7 @@ import Destination from "@/models/destination.model";
    PAGE CONFIG
 ========================================================= */
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -28,7 +28,7 @@ const HOTELS_URL = `${SITE_URL.replace(/\/$/, "")}/hotels`;
 const DEFAULT_HERO_IMAGE = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/images/home/hero/himalayan-hero.webp`;
+)}/images/hero/himalayan-hero.webp`;
 
 const SITE_LOGO = `${SITE_URL.replace(
   /\/$/,
@@ -466,10 +466,7 @@ export default async function HotelsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 
@@ -490,14 +487,12 @@ export default async function HotelsPage() {
             SEARCH + DESTINATIONS + HOTELS
         ==================================================== */}
 
-        <Suspense fallback={null}>
           <HotelListing
             hotels={hotels}
             destinations={
               destinations
             }
           />
-        </Suspense>
 
         {/* ===================================================
             FAQ

@@ -64,8 +64,7 @@ export default function PackageCard({
             src={packageData.heroImage}
             alt={packageData.name}
             fill
-            priority={index < 2}
-            quality={95}
+            quality={75}
             sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
             className="
               object-cover

@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 
 import type { Metadata } from "next";
 
@@ -43,10 +44,10 @@ const HOME_TITLE =
 const HOME_DESCRIPTION =
   "Explore thoughtfully curated Himalayan travel packages, customised trips, handpicked stays and local experiences across Himachal Pradesh and India with The Musafir Diaries.";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: HOME_TITLE,
+  title: { absolute: HOME_TITLE },
   description: HOME_DESCRIPTION,
 
   keywords: [
@@ -171,6 +172,7 @@ export default async function Home() {
       status: "published",
       featured: true,
     })
+      .select("-content")
       .populate("category", "_id name slug")
       .sort({
         publishedAt: -1,
@@ -281,7 +283,7 @@ export default async function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

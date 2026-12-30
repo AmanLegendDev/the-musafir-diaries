@@ -39,7 +39,7 @@ export default function HotelCTA({
               <h2 className="mt-6 text-3xl font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-4xl lg:text-5xl">
                 Found your place?
                 <span className="block text-[#F59E0B]">
-                  Let's plan the rest.
+                  Let&apos;s plan the rest.
                 </span>
               </h2>
 
@@ -49,7 +49,7 @@ export default function HotelCTA({
                   {hotelName}
                 </span>
                 ? Tell us your travel dates, group
-                size and preferences. We'll help you
+                size and preferences. We&apos;ll help you
                 take the next step.
               </p>
             </div>

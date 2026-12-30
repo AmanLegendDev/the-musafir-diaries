@@ -1,3 +1,5 @@
+import { revalidatePath } from "next/cache";
+import { isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
@@ -31,6 +33,8 @@ export async function GET(
   _req: Request,
   { params }: Params
 ) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -88,6 +92,8 @@ export async function PATCH(
   req: Request,
   { params }: Params
 ) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -137,6 +143,9 @@ export async function PATCH(
       );
     }
 
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
+
     return NextResponse.json(
       {
         success: true,
@@ -170,6 +179,8 @@ export async function DELETE(
   _req: Request,
   { params }: Params
 ) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -192,6 +203,9 @@ export async function DELETE(
         }
       );
     }
+
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(
       {

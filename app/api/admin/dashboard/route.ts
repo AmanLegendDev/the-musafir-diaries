@@ -1,3 +1,4 @@
+import { isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 
 import {
@@ -16,6 +17,8 @@ export const revalidate = 0;
 /* -------------------------------------------------------------------------- */
 
 export async function GET() {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     const dashboardData =
       await getDashboardData();

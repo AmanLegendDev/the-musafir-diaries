@@ -31,46 +31,46 @@ interface Props {
   editor: Editor | null;
 }
 
+function Button({
+  onClick,
+  active,
+  children,
+}: {
+  onClick: () => void;
+  active?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`
+        flex
+        h-10
+        w-10
+        items-center
+        justify-center
+
+        rounded-xl
+
+        transition
+
+        ${
+          active
+            ? "bg-emerald-600 text-white"
+            : "hover:bg-slate-100"
+        }
+      `}
+    >
+      {children}
+    </button>
+  );
+}
+
 export default function Toolbar({
   editor,
 }: Props) {
   if (!editor) return null;
-
-  function Button({
-    onClick,
-    active,
-    children,
-  }: {
-    onClick: () => void;
-    active?: boolean;
-    children: React.ReactNode;
-  }) {
-    return (
-      <button
-        type="button"
-        onClick={onClick}
-        className={`
-          flex
-          h-10
-          w-10
-          items-center
-          justify-center
-
-          rounded-xl
-
-          transition
-
-          ${
-            active
-              ? "bg-emerald-600 text-white"
-              : "hover:bg-slate-100"
-          }
-        `}
-      >
-        {children}
-      </button>
-    );
-  }
 
   return (
     <div

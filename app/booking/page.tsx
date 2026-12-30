@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 
 import type { Metadata } from "next";
 
@@ -292,10 +293,7 @@ export default function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

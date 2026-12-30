@@ -1,11 +1,11 @@
 import { formatPackages } from "./formatter";
 
 interface AIContextParams {
-  packages?: any[];
-  destinations?: any[];
-  blogs?: any[];
-  faqs?: any[];
-  contact?: any;
+  packages?: Parameters<typeof formatPackages>[0];
+  destinations?: { name: string; description?: string }[];
+  blogs?: { title: string }[];
+  faqs?: { question: string; answer: string }[];
+  contact?: { phone: string; email: string; address?: string; hours?: string };
 }
 
 export function buildAIContext({
@@ -24,7 +24,7 @@ export function buildAIContext({
   sections.push(`
 # COMPANY
 
-Name: Altitude Escapes
+Name: The Musafir Diaries
 
 Type: Premium Himalayan Travel Company
 

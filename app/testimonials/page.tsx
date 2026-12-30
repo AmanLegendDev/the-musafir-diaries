@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import TestimonialsHero from "@/components/testimonials/TestimonialsHero";
@@ -16,6 +17,8 @@ import {
    SITE CONFIG
 ========================================================= */
 
+export const revalidate = 3600;
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://www.themusafirdiaries.com";
@@ -30,7 +33,7 @@ const TESTIMONIALS_URL = `${SITE_URL.replace(
 const TESTIMONIALS_IMAGE = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/images/home/hero/himalayan-hero.webp`;
+)}/images/hero/himalayan-hero.webp`;
 
 const SITE_LOGO = `${SITE_URL.replace(
   /\/$/,
@@ -45,7 +48,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title:
-    "Guest Stories & Travel Experiences | The Musafir Diaries",
+    "Guest Stories & Travel Experiences",
 
   description:
     "Read traveller stories, experiences and memories shared by guests who explored Himalayan destinations and journeys with The Musafir Diaries.",
@@ -417,10 +420,7 @@ export default async function TestimonialsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

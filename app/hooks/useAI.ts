@@ -17,7 +17,7 @@ export function useAI() {
         role: "assistant",
 
         content:
-          "👋 Welcome to Altitude Escapes!\n\nI'm Altitude AI, your personal Himalayan travel expert.\n\nHow can I help you today?",
+          "👋 Welcome to The Musafir Diaries!\n\nI'm Musafir AI, your personal Himalayan travel expert.\n\nHow can I help you today?",
       },
     ]);
 

@@ -12,7 +12,7 @@ export default function AIButton({
   return (
     <button
       onClick={onClick}
-      aria-label="Open Altitude AI"
+      aria-label="Open Musafir AI"
       className="
         fixed
         bottom-6

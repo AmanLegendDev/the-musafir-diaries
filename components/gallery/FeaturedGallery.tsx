@@ -162,7 +162,7 @@ export default function FeaturedGallery({
 
           <span>
 
-            Every image captures an authentic Altitude Escapes experience.
+            Every image captures an authentic The Musafir Diaries experience.
 
           </span>
 

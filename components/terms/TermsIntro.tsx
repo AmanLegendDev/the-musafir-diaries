@@ -46,8 +46,8 @@ export default function TermsIntro() {
             </div>
 
             <p className="mt-5 max-w-xs text-sm leading-7 text-[#071A33]/45">
-              We know terms and conditions aren't the most exciting
-              part of planning a trip. They're here so the important
+              We know terms and conditions aren&apos;t the most exciting
+              part of planning a trip. They&apos;re here so the important
               things are clear.
             </p>
           </motion.div>

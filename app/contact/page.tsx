@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import ContactHero from "@/components/contact/ContactHero";
@@ -16,6 +17,8 @@ import { CONTACT_CONFIG } from "@/lib/config/contact";
    SITE CONFIG
 ========================================================= */
 
+export const revalidate = 3600;
+
 const SITE_URL =
   CONTACT_CONFIG.site.url ||
   "https://www.themusafirdiaries.com";
@@ -30,7 +33,7 @@ const CONTACT_URL = `${SITE_URL.replace(
 const CONTACT_IMAGE = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/images/home/hero/himalayan-hero.webp`;
+)}/images/hero/himalayan-hero.webp`;
 
 const SITE_LOGO = `${SITE_URL.replace(
   /\/$/,
@@ -329,10 +332,7 @@ export default async function ContactPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

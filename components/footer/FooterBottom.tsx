@@ -61,7 +61,7 @@ export default function FooterBottom({
           <p className="text-sm text-slate-400">
             © {year}{" "}
             <span className="font-semibold text-white">
-              Altitude Escapes
+              The Musafir Diaries
             </span>
             . All rights reserved.
           </p>
@@ -87,7 +87,7 @@ export default function FooterBottom({
             </Link>
 
             <Link
-              href="/terms"
+              href="/terms-and-conditions"
               className="
                 text-slate-400
                 transition-colors
@@ -98,7 +98,7 @@ export default function FooterBottom({
             </Link>
 
             <Link
-              href="/sitemap"
+              href="/sitemap.xml"
               className="
                 text-slate-400
                 transition-colors

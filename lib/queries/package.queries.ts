@@ -1,3 +1,4 @@
+import { cache } from "react";
 import connectDB from "@/lib/db";
 
 import Package from "@/models/package.model";
@@ -46,7 +47,7 @@ export async function getFeaturedPackages(limit = 6) {
   return JSON.parse(JSON.stringify(packages));
 }
 
-export async function getPackageBySlug(slug: string) {
+export const getPackageBySlug = cache(async function getPackageBySlug(slug: string) {
   await connectDB();
 
   const packageData = await Package.findOne({
@@ -60,7 +61,7 @@ export async function getPackageBySlug(slug: string) {
   if (!packageData) return null;
 
   return JSON.parse(JSON.stringify(packageData));
-}
+});
 
 export async function getPackagesByCategory(
   categoryId: string,

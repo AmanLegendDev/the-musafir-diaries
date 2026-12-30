@@ -17,7 +17,7 @@ export default function NotFound() {
         </h1>
 
         <p className="mt-6 text-lg leading-8 text-slate-600">
-          The travel package you're looking for doesn't exist,
+          The travel package you&apos;re looking for doesn&apos;t exist,
           may have been removed, or the link is incorrect.
         </p>
 

@@ -1,3 +1,5 @@
+import { revalidatePath } from "next/cache";
+import { isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 
 import connectDB from "@/lib/db";
@@ -7,6 +9,8 @@ import Category from "@/models/category.model";
 import { categorySchema } from "@/lib/validations/category";
 
 export async function POST(req: Request) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
 
     await connectDB();
@@ -49,6 +53,9 @@ export async function POST(req: Request) {
   parsed.data
 );
 
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
+
     return NextResponse.json({
       success: true,
       message: "Category Created Successfully",
@@ -73,6 +80,8 @@ export async function POST(req: Request) {
   }
 }
 export async function GET() {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 

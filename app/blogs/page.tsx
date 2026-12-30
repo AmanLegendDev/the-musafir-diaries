@@ -1,6 +1,6 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 
 import type { Metadata } from "next";
-import { Suspense } from "react";
 
 import BlogHero from "@/components/blog/listing/BlogHero";
 import BlogListing from "@/components/blog/listing/BlogListing";
@@ -28,7 +28,7 @@ const SITE_NAME = "The Musafir Diaries";
 const PAGE_URL = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/blog`;
+)}/blogs`;
 
 const PAGE_TITLE =
   "Travel Stories & Guides";
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   ],
 
   alternates: {
-    canonical: "/blog",
+    canonical: "/blogs",
   },
 
   openGraph: {
@@ -209,7 +209,7 @@ export default async function BlogPage() {
             url: `${SITE_URL.replace(
               /\/$/,
               "",
-            )}/blog/${featuredBlog.slug}`,
+            )}/blogs/${featuredBlog.slug}`,
           },
         ]
       : []),
@@ -232,7 +232,7 @@ export default async function BlogPage() {
         url: `${SITE_URL.replace(
           /\/$/,
           "",
-        )}/blog/${blog.slug}`,
+        )}/blogs/${blog.slug}`,
       }),
     ),
   ];
@@ -395,10 +395,7 @@ export default async function BlogPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 
@@ -413,13 +410,11 @@ export default async function BlogPage() {
             BLOG LISTING
         ==================================================== */}
 
-        <Suspense fallback={null}>
           <BlogListing
             blogs={listingBlogs}
             featuredBlog={featuredBlog}
             categories={categories}
           />
-        </Suspense>
 
         {/* ===================================================
             FAQ

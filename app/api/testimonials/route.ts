@@ -1,3 +1,5 @@
+import { revalidatePath } from "next/cache";
+import { isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 
 import connectDB from "@/lib/db";
@@ -9,6 +11,8 @@ import { testimonialSchema } from "@/lib/validations/testimonial";
 /* -------------------------------------------------------------------------- */
 
 export async function GET() {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -50,6 +54,8 @@ export async function GET() {
 /* -------------------------------------------------------------------------- */
 
 export async function POST(req: Request) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -71,6 +77,9 @@ export async function POST(req: Request) {
     }
 
     const testimonial = await Testimonial.create(parsed.data);
+
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(
       {

@@ -15,7 +15,7 @@ export default function UnderDevelopmentPage() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/images/home/hero/himalayan-hero.webp"
+          src="/images/hero/himalayan-hero.webp"
           alt=""
           aria-hidden="true"
           className="h-full w-full object-cover object-center"
@@ -115,7 +115,7 @@ export default function UnderDevelopmentPage() {
                 }}
                 className="mt-8 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8"
               >
-                We're carefully crafting this part of The Musafir Diaries.
+                We&apos;re carefully crafting this part of The Musafir Diaries.
                 New places, new experiences and new stories are on their way.
               </motion.p>
 

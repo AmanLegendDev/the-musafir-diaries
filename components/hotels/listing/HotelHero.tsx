@@ -21,7 +21,7 @@ export default function HotelHero({ heroImage }: Props) {
             className="h-full w-full bg-cover bg-center"
             style={{
               backgroundImage:
-                "url('/images/home/hero/himalayan-hero.webp')",
+                "url('/images/hero/himalayan-hero.webp')",
             }}
           />
         )}

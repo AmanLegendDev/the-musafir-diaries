@@ -26,8 +26,8 @@ export default function HotelCTA() {
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-white/60 sm:text-base">
-                Tell us about your journey and we'll help you find a stay
-                that fits the destination, experience, and pace you're
+                Tell us about your journey and we&apos;ll help you find a stay
+                that fits the destination, experience, and pace you&apos;re
                 looking for.
               </p>
             </div>

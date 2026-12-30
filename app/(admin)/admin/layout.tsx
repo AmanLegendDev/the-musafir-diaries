@@ -2,16 +2,14 @@ import { ReactNode } from "react";
 import { redirect } from "next/navigation";
 
 import AdminShell from "@/components/admin/layout/AdminShell";
-import { getSession } from "@/lib/auth";
+import { isAdmin } from "@/lib/access";
 
 export default async function AdminLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const session = await getSession();
-
-  if (!session || session.role !== "admin") {
+  if (!(await isAdmin())) {
     redirect("/login");
   }
 

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import connectDB from "@/lib/db";
 import Blog from "@/models/blog.model";
 import "@/models/category.model";
@@ -8,6 +9,7 @@ export async function getPublishedBlogs() {
   const blogs = await Blog.find({
     status: "published",
   })
+    .select("-content")
     .populate("category", "name slug")
     .sort({
       publishedAt: -1,
@@ -25,6 +27,7 @@ export async function getFeaturedBlog() {
     status: "published",
     featured: true,
   })
+    .select("-content")
     .populate("category", "name slug")
     .sort({
       publishedAt: -1,
@@ -86,7 +89,7 @@ export async function getBlogCategories() {
   );
 }
 
-export async function getBlogBySlug(slug: string) {
+export const getBlogBySlug = cache(async function getBlogBySlug(slug: string) {
   await connectDB();
 
   const blog = await Blog.findOne({
@@ -99,7 +102,7 @@ export async function getBlogBySlug(slug: string) {
   if (!blog) return null;
 
   return JSON.parse(JSON.stringify(blog));
-}
+});
 
 export async function getRelatedBlogs(
   categoryId: string | null,

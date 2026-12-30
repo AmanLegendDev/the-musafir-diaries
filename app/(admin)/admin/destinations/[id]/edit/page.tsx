@@ -1183,7 +1183,7 @@ export default function EditDestinationPage({
             </h2>
 
             <p className="mt-2 text-sm leading-6 text-slate-500">
-              You have changes that haven't been saved.
+              You have changes that haven&apos;t been saved.
               Are you sure you want to leave this page?
             </p>
 

@@ -18,7 +18,7 @@ export default function Hero() {
           alt={HERO_IMAGE.alt}
           aria-hidden="true"
           fill
-          priority
+          preload
           sizes="100vw"
           quality={60}
           className="object-cover object-[68%_center]"

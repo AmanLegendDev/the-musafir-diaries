@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 
 import connectDB from "@/lib/db";
@@ -8,6 +9,8 @@ import GalleryClient from "./GalleryClient";
 /* =========================================================
    SITE CONFIG
 ========================================================= */
+
+export const revalidate = 3600;
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -23,7 +26,7 @@ const GALLERY_URL = `${SITE_URL.replace(
 const GALLERY_IMAGE = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/images/home/hero/himalayan-hero.webp`;
+)}/images/hero/himalayan-hero.webp`;
 
 const SITE_LOGO = `${SITE_URL.replace(
   /\/$/,
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title:
-    "Travel Gallery | Himalayan Landscapes & Travel Experiences | The Musafir Diaries",
+    "Travel Gallery | Himalayan Landscapes & Travel Experiences",
 
   description:
     "Explore the Himalayan travel gallery of The Musafir Diaries, featuring mountain landscapes, destinations, stays, adventures and memorable travel experiences across India.",
@@ -362,10 +365,7 @@ export default async function GalleryPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

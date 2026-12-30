@@ -252,7 +252,7 @@ shadow-2xl
                         font-bold
                       "
                     >
-                      Altitude AI
+                      Musafir AI
                     </h2>
 
                     <div
@@ -358,11 +358,11 @@ shadow-2xl
         </div>
 
         <h2 className="mb-3 text-2xl font-bold text-slate-900">
-          Welcome to Altitude AI
+          Welcome to Musafir AI
         </h2>
 
         <p className="max-w-md leading-7 text-slate-500">
-          I'm your personal travel assistant.
+          I&apos;m your personal travel assistant.
           I can help you discover destinations,
           recommend packages, explain itineraries,
           answer pricing questions and plan your
@@ -424,7 +424,7 @@ shadow-2xl
               />
 
               <span className="text-sm text-slate-500">
-                Altitude AI is thinking...
+                Musafir AI is thinking...
               </span>
             </div>
           </div>

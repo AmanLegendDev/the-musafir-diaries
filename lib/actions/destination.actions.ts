@@ -1,5 +1,7 @@
 "use server";
 
+import { isAdmin } from "@/lib/access";
+
 import { revalidatePath } from "next/cache";
 import connectDB from "@/lib/db";
 import Destination from "@/models/destination.model";
@@ -35,6 +37,7 @@ export async function createDestination(
   data: DestinationPayload
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const slugExists = await Destination.findOne({
@@ -77,6 +80,7 @@ export async function updateDestination(
   data: Partial<DestinationPayload>
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const destination =
@@ -119,6 +123,7 @@ export async function updateDestination(
 
 export async function deleteDestination(id: string) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const destination = await Destination.findById(id);
@@ -158,6 +163,7 @@ export async function deleteDestination(id: string) {
 
 export async function toggleFeatured(id: string) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const destination = await Destination.findById(id);
@@ -201,6 +207,7 @@ export async function changeDestinationStatus(
   status: "active" | "draft"
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const destination = await Destination.findByIdAndUpdate(
@@ -243,6 +250,7 @@ export async function updateFeaturedOrder(
   featuredOrder: number
 ) {
   try {
+    if (!(await isAdmin())) throw new Error("Admin login required.");
     await connectDB();
 
     const destination = await Destination.findByIdAndUpdate(

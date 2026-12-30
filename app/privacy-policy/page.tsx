@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/seo/json-ld";
 
 import type { Metadata } from "next";
 
@@ -24,7 +25,7 @@ const PRIVACY_URL = `${SITE_URL.replace(
 const PRIVACY_IMAGE = `${SITE_URL.replace(
   /\/$/,
   "",
-)}/images/home/hero/himalayan-hero.webp`;
+)}/images/hero/himalayan-hero.webp`;
 
 const SITE_LOGO = `${SITE_URL.replace(
   /\/$/,
@@ -44,7 +45,7 @@ const PAGE_DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
-  title: PAGE_TITLE,
+  title: { absolute: PAGE_TITLE },
 
   description: PAGE_DESCRIPTION,
 
@@ -355,10 +356,7 @@ export default function PrivacyPolicyPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html:
-            JSON.stringify(
-              structuredData,
-            ),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

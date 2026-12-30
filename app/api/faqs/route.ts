@@ -1,3 +1,5 @@
+import { revalidatePath } from "next/cache";
+import { isAdmin, unauthorized } from "@/lib/access";
 import { NextRequest, NextResponse } from "next/server";
 import { Types } from "mongoose";
 
@@ -15,6 +17,8 @@ import { faqSchema } from "@/lib/validations/faq";
    ========================================================= */
 
 export async function GET(request: NextRequest) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 
@@ -179,6 +183,8 @@ export async function GET(request: NextRequest) {
 export async function POST(
   request: NextRequest,
 ) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     let body: unknown;
 
@@ -374,6 +380,9 @@ export async function POST(
     /* ---------------------------------------------------------
        Success
     --------------------------------------------------------- */
+
+    revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(
       {

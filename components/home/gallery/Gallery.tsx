@@ -189,7 +189,7 @@ export default function Gallery({
                   text-slate-600
                 "
               >
-                We're curating breathtaking moments from our Himalayan
+                We&apos;re curating breathtaking moments from our Himalayan
                 journeys. Check back soon to explore stunning travel
                 photography and unforgettable experiences.
               </p>

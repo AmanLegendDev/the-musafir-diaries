@@ -14,7 +14,7 @@ export default function GalleryHero() {
 
       <Image
         src="/images/gallery/gallery-hero.jpg"
-        alt="Altitude Escapes Gallery"
+        alt="The Musafir Diaries Gallery"
         fill
         priority
         className="object-cover"

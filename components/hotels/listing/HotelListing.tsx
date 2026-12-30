@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import {
   usePathname,
   useRouter,
@@ -50,13 +50,27 @@ function getDestinationSlug(
   return hotel.destination.slug || "";
 }
 
-export default function HotelListing({
+export default function HotelListing(props: Props) {
+  return (
+    <Suspense fallback={<ListingContent {...props} />}>
+      <FilteredListing {...props} />
+    </Suspense>
+  );
+}
+
+function FilteredListing(props: Props) {
+  const params = useSearchParams();
+  return <ListingContent {...props} query={params.toString()} />;
+}
+
+function ListingContent({
+  query,
   hotels,
   destinations,
-}: Props) {
+}: Props & { query?: string }) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
+  const searchParams = new URLSearchParams(query ?? "");
 
   const initialSearch =
     searchParams.get("search") || "";
@@ -79,6 +93,7 @@ export default function HotelListing({
     useState<ViewMode>(initialView);
 
   useEffect(() => {
+    if (query === undefined) return;
     const timeout = window.setTimeout(() => {
       const params = new URLSearchParams();
 
@@ -115,6 +130,7 @@ export default function HotelListing({
     return () =>
       window.clearTimeout(timeout);
   }, [
+    query,
     search,
     selectedDestination,
     view,

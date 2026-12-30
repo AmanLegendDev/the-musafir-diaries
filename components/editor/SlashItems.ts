@@ -1,3 +1,5 @@
+import type { Editor } from "@tiptap/react";
+import type { LucideIcon } from "lucide-react";
 import {
   Heading1,
   Heading2,
@@ -16,10 +18,10 @@ import {
 export interface SlashItem {
   title: string;
   description: string;
-  icon: any;
+  icon: LucideIcon;
 
   command: (props: {
-    editor: any;
+    editor: Editor;
   }) => void;
 }
 

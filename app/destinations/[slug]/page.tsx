@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { serializeJsonLd } from "@/seo/json-ld";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -25,20 +27,22 @@ interface DestinationPageProps {
   }>;
 }
 
+export const revalidate = 3600;
+
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://www.themusafirdiaries.com";
 
 const SITE_NAME = "The Musafir Diaries";
 
-async function getDestination(slug: string) {
+const getDestination = cache(async function getDestination(slug: string) {
   await connectDB();
 
   return Destination.findOne({
     slug: slug.toLowerCase(),
     status: "active",
   }).lean();
-}
+});
 
 /* =========================================================
    DYNAMIC SEO METADATA
@@ -57,7 +61,7 @@ export async function generateMetadata({
    */
   if (!destination) {
     return {
-      title: "Destination Not Found | The Musafir Diaries",
+      title: "Destination Not Found",
 
       description:
         "The destination you are looking for could not be found.",
@@ -87,7 +91,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
 
-    title,
+    title: { absolute: title },
 
     description,
 
@@ -613,7 +617,7 @@ export default async function DestinationPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: serializeJsonLd(structuredData),
         }}
       />
 

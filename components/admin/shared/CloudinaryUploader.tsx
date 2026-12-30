@@ -44,7 +44,7 @@ export default function CloudinaryUploader(props: Props) {
     }
   }, [isMultiple, props.value]);
 
-  const handleSuccess = (result: any) => {
+  const handleSuccess = (result: { info?: unknown }) => {
     const info = result?.info as CloudinaryInfo | undefined;
 
     const url = info?.secure_url;
@@ -130,7 +130,7 @@ export default function CloudinaryUploader(props: Props) {
           setUploading(true);
         }}
         onSuccess={handleSuccess}
-        onError={(error: any) => {
+        onError={(error: unknown) => {
           console.error("Cloudinary upload error:", error);
           setUploading(false);
         }}

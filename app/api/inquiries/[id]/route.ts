@@ -1,3 +1,4 @@
+import { canReadReceipt, isAdmin, unauthorized } from "@/lib/access";
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
 
@@ -50,6 +51,7 @@ export async function GET(
     await connectDB();
 
     const { id } = await context.params;
+    if (!(await canReadReceipt("inquiries", id))) return unauthorized();
 
     if (!mongoose.isValidObjectId(id)) {
       return invalidIdResponse();
@@ -180,6 +182,8 @@ export async function PATCH(
   request: Request,
   context: RouteContext,
 ) {
+  if (!(await isAdmin())) return unauthorized();
+
   try {
     await connectDB();
 

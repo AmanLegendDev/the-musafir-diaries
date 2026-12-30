@@ -52,7 +52,7 @@ export default function InquiryBenefits() {
           </h2>
 
           <p className="mt-4 max-w-xl text-sm leading-7 text-[#071A33]/60 sm:text-base">
-            You don't need to have every detail figured out.
+            You don&apos;t need to have every detail figured out.
             Give us the essentials and we can take the
             conversation from there.
           </p>

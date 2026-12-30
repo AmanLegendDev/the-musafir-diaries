@@ -33,7 +33,7 @@ export default function BlogTags({ tags = [] }: Props) {
           {cleanTags.map((tag) => (
             <Link
               key={tag}
-              href={`/blog?search=${encodeURIComponent(tag)}`}
+              href={`/blogs?search=${encodeURIComponent(tag)}`}
               className="rounded-full border border-[#071A33]/10 bg-white px-3.5 py-2 text-xs font-medium text-[#071A33]/60 transition hover:border-[#087E8B]/30 hover:bg-[#087E8B]/5 hover:text-[#087E8B]"
             >
               #{tag}

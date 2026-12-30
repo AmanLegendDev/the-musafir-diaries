@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { verifyToken } from "@/lib/auth";
 
-const COOKIE_NAME = "altitude_session";
+const COOKIE_NAME = "musafir_admin";
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
