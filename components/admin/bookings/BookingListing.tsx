@@ -33,42 +33,26 @@ export default function BookingListing() {
 
   const [error, setError] = useState("");
 
-  const fetchBookings = async () => {
-    try {
-      const response = await fetch("/api/bookings", {
-        cache: "no-store",
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          result?.message ||
-            "Failed to fetch bookings.",
-        );
-      }
-
-      setBookings(
-        Array.isArray(result?.data)
-          ? result.data
-          : [],
-      );
-
-      setError("");
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Failed to fetch bookings.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
-    void fetchBookings();
-  }, []);
+    const controller = new AbortController();
+    void fetch("/api/bookings", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok) throw new Error(result?.message || "Failed to fetch bookings.");
+        if (controller.signal.aborted) return;
+        setBookings(Array.isArray(result?.data) ? result.data : []);
+        setError("");
+      })
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Failed to fetch bookings.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [reload]);
 
   const counts = useMemo(() => {
     return {
@@ -262,7 +246,7 @@ export default function BookingListing() {
             type="button"
             onClick={() => {
               setLoading(true);
-              void fetchBookings();
+              setReload((value) => value + 1);
             }}
             className="mt-3 font-bold underline underline-offset-2"
           >

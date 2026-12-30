@@ -1,6 +1,8 @@
 "use client";
 
 import { FormProvider, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { bookingSchema } from "@/lib/validations/booking.schema";
 
 import BookingHeader from "./BookingHeader";
 import BookingNavigation from "./BookingNavigation";
@@ -18,7 +20,7 @@ const DEFAULT_VALUES: BookingFormData = {
   phone: "",
   email: "",
   travelDate: "",
-  adults: 1,
+  adults: 2,
   childrenCount: 0,
   childrenAges: [],
   pickupLocation: "",
@@ -28,8 +30,9 @@ const DEFAULT_VALUES: BookingFormData = {
 
 export default function BookingPage() {
   const methods = useForm<BookingFormData>({
+    resolver: zodResolver(bookingSchema),
     defaultValues: DEFAULT_VALUES,
-    mode: "onChange",
+    mode: "onTouched",
   });
 
   return (

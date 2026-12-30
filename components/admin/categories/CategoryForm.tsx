@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -63,14 +63,7 @@ export default function CategoryForm({
 
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (defaultValues) {
-      setForm({
-        ...EMPTY,
-        ...defaultValues,
-      });
-    }
-  }, [defaultValues]);
+
 
   function update(
     field: keyof FormValues,

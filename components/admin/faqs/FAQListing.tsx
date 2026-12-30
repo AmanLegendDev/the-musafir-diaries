@@ -118,57 +118,28 @@ export default function FAQListing() {
   const [deleteTarget, setDeleteTarget] = useState<FAQItem | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  async function loadFAQs() {
-    try {
-      setLoading(true);
-
-      const params = new URLSearchParams();
-
-      if (status !== "all") {
-        params.set("status", status);
-      }
-
-      if (featured === "true") {
-        params.set("featured", "true");
-      }
-
-      const query = params.toString();
-
-      const response = await fetch(
-        `/api/faqs${query ? `?${query}` : ""}`,
-        {
-          cache: "no-store",
-        },
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(
-          data.error || "Unable to load FAQs.",
-        );
-      }
-
-      setFaqs(
-        Array.isArray(data.faqs)
-          ? data.faqs
-          : [],
-      );
-    } catch (error) {
-      console.error("FAQ_LIST_ERROR:", error);
-
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Unable to load FAQs.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    loadFAQs();
+    const controller = new AbortController();
+    const params = new URLSearchParams();
+    if (status !== "all") params.set("status", status);
+    if (featured === "true") params.set("featured", "true");
+    const query = params.toString();
+    void fetch(`/api/faqs${query ? `?${query}` : ""}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Unable to load FAQs.");
+        if (!controller.signal.aborted) setFaqs(Array.isArray(data.faqs) ? data.faqs : []);
+      })
+      .catch((error: unknown) => {
+        if (!controller.signal.aborted) toast.error(error instanceof Error ? error.message : "Unable to load FAQs.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
   }, [status, featured]);
 
   const filteredFAQs = useMemo(() => {
@@ -368,13 +339,10 @@ export default function FAQListing() {
 
             <select
               value={status}
-              onChange={(event) =>
-                setStatus(
-                  event.target.value as
-                    | "all"
-                    | FAQStatus,
-                )
-              }
+              onChange={(event) => {
+                const value = event.target.value as "all" | FAQStatus;
+                if (value !== status) { setLoading(true); setStatus(value); }
+              }}
               className="h-11 min-w-[140px] rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm outline-none focus:border-[#087E8B]"
             >
               <option value="all">
@@ -390,13 +358,10 @@ export default function FAQListing() {
 
             <select
               value={featured}
-              onChange={(event) =>
-                setFeatured(
-                  event.target.value as
-                    | "all"
-                    | "true",
-                )
-              }
+              onChange={(event) => {
+                const value = event.target.value as "all" | "true";
+                if (value !== featured) { setLoading(true); setFeatured(value); }
+              }}
               className="h-11 min-w-[140px] rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm outline-none focus:border-[#087E8B]"
             >
               <option value="all">
@@ -418,6 +383,7 @@ export default function FAQListing() {
             onClick={() => {
               setSearch("");
               setScope("all");
+              if (status !== "all" || featured !== "all") setLoading(true);
               setStatus("all");
               setFeatured("all");
             }}

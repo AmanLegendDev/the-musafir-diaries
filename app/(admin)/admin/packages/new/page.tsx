@@ -192,10 +192,6 @@ export default function NewPackagePage() {
   );
 
   useEffect(() => {
-    setForm((previous) => ({ ...previous, slug }));
-  }, [slug]);
-
-  useEffect(() => {
     async function loadInitialData() {
       try {
         const [categoryRes, destinationRes] = await Promise.all([
@@ -400,6 +396,7 @@ export default function NewPackagePage() {
 
       const payload = {
         ...form,
+        slug,
         highlights: form.highlights.map((item) => item.trim()).filter(Boolean),
         included: form.included.map((item) => item.trim()).filter(Boolean),
         excluded: form.excluded.map((item) => item.trim()).filter(Boolean),
@@ -530,7 +527,7 @@ export default function NewPackagePage() {
             <Field label="URL Slug" hint="Generated automatically from the package name.">
               <input
                 readOnly
-                value={form.slug}
+                value={slug}
                 className={`${inputClass} bg-slate-50 text-slate-500`}
               />
             </Field>

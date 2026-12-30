@@ -130,43 +130,24 @@ export default function HotelListing() {
   const [deleting, setDeleting] =
     useState(false);
 
-  async function loadHotels() {
-    try {
-      setLoading(true);
-      setError("");
-
-      const response = await fetch(
-        "/api/hotels",
-        {
-          cache: "no-store",
-        }
-      );
-
-      const result =
-        await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(
-          result.error ||
-            "Unable to load hotels."
-        );
-      }
-
-      setHotels(result.hotels || []);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to load hotels."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
+  const [reload, setReload] = useState(0);
 
   useEffect(() => {
-    loadHotels();
-  }, []);
+    const controller = new AbortController();
+    void fetch("/api/hotels", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.error || "Unable to load hotels.");
+        if (!controller.signal.aborted) setHotels(result.hotels || []);
+      })
+      .catch((err: unknown) => {
+        if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "Unable to load hotels.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [reload]);
 
   const destinations = useMemo(() => {
     const map = new Map<string, string>();
@@ -452,7 +433,7 @@ export default function HotelListing() {
             <span>{error}</span>
 
             <button
-              onClick={loadHotels}
+              onClick={() => { setLoading(true); setError(""); setReload((value) => value + 1); }}
               className="rounded-lg bg-rose-600 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-700"
             >
               Retry
